@@ -23,4 +23,5 @@
 <img width="1448" alt="Dashboard Page" src="https://github.com/user-attachments/assets/0d7e90f1-0841-4f8c-9eac-854744ee8f06">
 
 ### Issuer Panel
-<img width="1448" alt="Issuer Dashboard Page3" src="https://github.com/user-attachments/assets/7ae88b42-23ba-438d-a156-679590bf8fab">
+<img width="1448" alt="Issuer Dashboard" src="https://github.com/user-attachments/assets/ecf66fb4-8783-45c9-bab3-16cdee963cf5">
+
