@@ -1,35 +1,51 @@
-**MVP Feature List**
+MVP Feature List
 
-1. **User Authentication**
+### 1. User Authentication
 
-   - Users can sign up for a new account through the sign-up page.
-   - Users can log in through the log-in page, with validation errors displayed for incorrect inputs.
-   - Users can use a demo login for a preview of the platform's functionality.
+* Users can sign up for a new account through the sign-up page.
 
-2. **Home Page**
+* Users can log in through the log-in page, with validation errors displayed for incorrect inputs.
 
-   - Unregistered users can view an introduction to the platform's purpose, along with the main features available for buying and selling private shares for different user roles.
-   - Users can navigate through instrument listings using pagination and locate specific instruments through a search bar in the navigation.
-   - Users can view their profile information, check their current balance, and access options like logging out, going to the dashboard, or accessing the issuer panel.
+* Users can use a demo login for a preview of the platform's functionality.
 
-3. **Instrument Listings and Details**
+* Users can delete their user account
+-
+### 2. Company
 
-   - Users can view available instruments on the landing page, with a search bar for locating specific company details.
-   - Users can navigate to an instrument's detail page to view or take action on outstanding bid/ask offers.
+* Issuer Role Users can create a company record
 
-4. **Dashboard**
+* Issuer Role Users can update a company record
 
-   - Logged-in users can view their transaction statuses, including both settled and open transactions.
-   - Users can add or withdraw funds from their account.
-   - Users can create new listings and upload necessary legal documents.
+* Issuer Role Users can see the company record
 
-5. **Issuer Panel**
+* Issuer Role Users can deleted a company record (by Removing Issuer Role)
+-
+### 3. Instruments
 
-   - Users who are issuers can add, update, or delete their instruments.
-   - Issuers have the ability to approve or reject outstanding bid/ask offers on their instruments, with modal windows for confirmation.
-   - Issuers have access to an approval panel for managing outstanding bid/ask offers.
+* Users can view all available instruments on the landing page
 
-**Bonus Features**
+* Issuer Role Users can add a new instrument
 
-6. Add Gen AI to summarize company information in the Instrument detail page
-7. Add Gen AI at the low right corner to answer technical finance questions.
+* Issuer Role Users can update a instrument
+
+* Issuer Role Users can delete a instrument
+-
+### 4. Transactions
+
+* Users can see all transactions related to the user
+
+* Users can create the transaction recording by listing
+
+* Users can update the transaction record by listing or bidding(non issuer role users), or approve or reject the transaction (issuer role users)
+-
+### 5. Instrument (Historical) Price
+
+* Backend created a period of historical prices for a specific instrument via External API
+
+* User can see the historical price chart
+-
+Bonus Features
+
+* Add Gen AI to summarize company information in the Instrument detail page
+
+* Add Gen AI at the low right corner to answer technical finance questions.
