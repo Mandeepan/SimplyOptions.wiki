@@ -38,7 +38,7 @@ MVP Feature List
 
 * Users can update the transaction record by listing or bidding(non issuer role users), or approve or reject the transaction (issuer role users)
 -
-### 5. Instrument (Historical) Price
+### 5. Instrument Prices
 
 * Backend created a period of historical prices for a specific instrument via External API
 
