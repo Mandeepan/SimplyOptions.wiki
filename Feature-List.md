@@ -9,7 +9,7 @@ MVP Feature List
 * Users can use a demo login for a preview of the platform's functionality.
 
 * Users can delete their user account
--
+--
 ### 2. Company
 
 * Issuer Role Users can create a company record
@@ -19,7 +19,7 @@ MVP Feature List
 * Issuer Role Users can see the company record
 
 * Issuer Role Users can deleted a company record (by Removing Issuer Role)
--
+--
 ### 3. Instruments
 
 * Users can view all available instruments on the landing page
@@ -29,7 +29,7 @@ MVP Feature List
 * Issuer Role Users can update a instrument
 
 * Issuer Role Users can delete a instrument
--
+--
 ### 4. Transactions
 
 * Users can see all transactions related to the user
@@ -37,13 +37,13 @@ MVP Feature List
 * Users can create the transaction recording by listing
 
 * Users can update the transaction record by listing or bidding(non issuer role users), or approve or reject the transaction (issuer role users)
--
+--
 ### 5. Instrument Prices
 
 * Backend created a period of historical prices for a specific instrument via External API
 
 * User can see the historical price chart
--
+--
 Bonus Features
 
 * Add Gen AI to summarize company information in the Instrument detail page
