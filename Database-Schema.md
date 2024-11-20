@@ -1,5 +1,6 @@
 
-![database-schema](https://github.com/user-attachments/assets/523d5328-0679-4cd4-a203-09439f4bde7e)
+![database-schema](https://github.com/user-attachments/assets/c7757793-7b4a-42ae-8ad1-e22462b14625)
+
 
 ---
 ### Users Table
@@ -41,6 +42,7 @@
 | id                   | integer    |                      |
 | company_id           | integer    | not null, foreign    |
 | instrument_name      | text       | not null             |
+| issuer_user_id       | integer    |                      |
 | issued_on_et         | date       |                      |
 | type                 | text       | not null             |
 | class                | text       | not null             |
@@ -68,6 +70,7 @@
 | listing_id          | integer    |                      |
 | status              | text       | default listed       |
 | transaction_date    | date       |                      |
+| transaction_fee     | float      |                      |
 | created_at_et       | timestamp  |                      |
 | updated_at_et       | timestamp  |                      |
 ---
@@ -86,8 +89,7 @@
 |---------------------|------------|----------------------|
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
-| issuer_user_id      | integer    | not null, foreign    |
-| ask_user_id         | integer    |                      |
+| offer_user_id       | integer    |                      |
 | status              | text       |                      |
 | offered_price       | float      |                      |
 | initial_quantity    | integer    |                      |
@@ -102,10 +104,11 @@
 |---------------------|------------|----------------------|
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
-| bid_user_id         | integer    | foreign              |
+| list_user_id        | integer    |                      |
 | status              | text       |                      |
 | listed_price        | float      |                      |
-| listed_quantity     | integer    |                      |
+| initial_quantity    | integer    |                      |
+| remaining_quantity  | integer    |                      |
 | listed_on_et        | date       |                      |
 | settled_on_et       | date       |                      |
 | created_at_et       | timestamp  |                      |
