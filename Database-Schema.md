@@ -1,9 +1,9 @@
 
-![darkmode-image](https://github.com/user-attachments/assets/c3649815-d87f-4e79-b77e-f367cb9a7485)
-![lightmode-image](https://github.com/user-attachments/assets/cedb3209-1067-484d-af60-261321489d42)
+
+
 <picture>
-  <source srcset="https://github.com/your-repo/wiki/uploads/darkmode-image.png" media="(prefers-color-scheme: dark)">
-  <img src="https://github.com/your-repo/wiki/uploads/lightmode-image.png" alt="Light Mode Image">
+  <source srcset="![darkmode-image](https://github.com/user-attachments/assets/c3649815-d87f-4e79-b77e-f367cb9a7485)" media="(prefers-color-scheme: dark)">
+  <img src="![lightmode-image](https://github.com/user-attachments/assets/cedb3209-1067-484d-af60-261321489d42)" alt="Light Mode Image">
 </picture>
 
 
