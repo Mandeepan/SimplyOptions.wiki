@@ -1,5 +1,8 @@
 
-![database-schema](https://github.com/user-attachments/assets/954e4469-4d49-4b29-9d98-4f6019c72106)
+<picture>
+  <source srcset="https://github.com/user-attachments/assets/57d2da41-eca5-48cd-b138-5e65425e7942" media="(prefers-color-scheme: dark)">
+  <img src="https://github.com/user-attachments/assets/512957a8-9b40-49fb-b396-5bb721afb1eb" alt="Light Mode Image">
+</picture>
 
 ---
 ### Users Table
