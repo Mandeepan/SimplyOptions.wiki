@@ -11,10 +11,10 @@
 <img width="1448" alt="Landing All Options Page" src="https://github.com/user-attachments/assets/be0d16a1-8d41-4575-a4b4-9041489d766b">
 
 ### Option Detail Page - Seller
-<img width="1448" alt="Option Detail Page1" src="https://github.com/user-attachments/assets/81feffae-b0cc-4e98-9f28-2043bb19b0b3">
+<img width="1448" alt="Option Detail Page1" src="https://github.com/user-attachments/assets/9a9c9bf3-290a-4a78-a7eb-4a135c998958">
 
 ### Option Detail Page - Investor
-<img width="1448" alt="Option Detail Page2" src="https://github.com/user-attachments/assets/f6ecd93c-5ca9-4523-8fb8-af683fc01b70">
+<img width="1448" alt="Option Detail Page2" src="https://github.com/user-attachments/assets/5552d1d0-2314-44ca-b95e-ce9c536d7891">
 
 ### Option Detail Page - Issuer
 <img width="1448" alt="Option Detail Page3" src="https://github.com/user-attachments/assets/903100f8-8427-4dc4-9064-431638f52518">
