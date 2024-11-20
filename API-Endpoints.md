@@ -91,14 +91,14 @@ Returns a list of all available instruments
 
 ---
 
-## Get Stock Details
+## Get Instrument Details
 
 Returns details for a specific stock by `stockId`.
 
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/stocks/:stockId`
+  - **Route**: `/api/instruments/:instrumentId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -107,15 +107,43 @@ Returns details for a specific stock by `stockId`.
   - **Body**:
     ```json
     {
-      "id": 1,
-      "ticker": "TSLA",
-      "company_name": "Tesla",
-      "image_url": "fake_image_of_graph.png",
-      "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-      "updated_price": 245.56,
-      "Is_in_watchlist": true,
-      "Is_in_portfolio": false
-    }
+          "id": 1,
+          "company_name": "SpaceX",
+          "short_description": "Leading private space exploration company focusing on rocket launches and space travel.",
+          "ai_prompt": "Provide a summary of SpaceX, including its recent innovations and future goals.",
+          "founded_year": 2002,
+          "identifier": "SPACEX-001",
+          "location_identifiers": "Hawthorne, California, USA",
+          "categories": ["Aerospace", "Defense", "Technology"],
+          "num_employees_enum": "5000-10000",
+          "revenue_range": "$2B-$5B",
+          "operating_status": "Active",
+          "website_url": "https://www.spacex.com",
+          "instrument_name": "Series G Preferred Stock",
+          "issued_on_et": "2022-11-15",
+          "type": "Equity",
+          "class": "Preferred Stock",
+          "updated_value": 1200000000.00,
+          "updated_issued_quantity": 5000000,
+          "updated_price": 240.00,
+          "highest_bid_price": 238.00,
+          "lowest_ask_price": 245.00,
+          "last_transaction_price": 242.50,
+          "instrument_prices": [
+            {
+               "recorded_on": "2023-01-01",
+              "recorded_price": 240.00
+            },
+            {
+              "recorded_on": "2023-02-01",
+              "recorded_price": 242.00
+            },
+            {
+              "recorded_on": "2023-03-01",
+              "recorded_price": 245.00
+            }
+          ]
+        }
     ```
 
 - **Error Response**:
@@ -125,7 +153,7 @@ Returns details for a specific stock by `stockId`.
   - **Body**:
     ```json
     {
-      "message": "Stock couldn't be found"
+      "message": "Instrument couldn't be found"
     }
     ```
 
