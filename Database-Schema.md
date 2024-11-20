@@ -1,4 +1,6 @@
-![dataschema](https://github.com/user-attachments/assets/aef6ff74-f670-4e63-b94c-9a2fbdbcd9f9)
+
+![database-schema](https://github.com/user-attachments/assets/31701ee5-7a05-4219-859f-6b214d4243a4)
+
 ---
 ### Users Table
 | Field Name       | Data Type  | Specific Requirement |
