@@ -1,5 +1,5 @@
 
-![database-schema](https://github.com/user-attachments/assets/9048908c-44e9-45cd-9c9f-c53688716e89)
+![database-schema](https://github.com/user-attachments/assets/954e4469-4d49-4b29-9d98-4f6019c72106)
 
 ---
 ### Users Table
