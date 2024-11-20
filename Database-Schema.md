@@ -1,6 +1,5 @@
 
-![database-schema](https://github.com/user-attachments/assets/c7757793-7b4a-42ae-8ad1-e22462b14625)
-
+![database-schema](https://github.com/user-attachments/assets/d512a262-a49b-4f36-8133-8bd892f4e677)
 
 ---
 ### Users Table
@@ -80,7 +79,7 @@
 | id             | integer    |                      |
 | transaction_id | integer    | not null, foreign    |
 | doc_url        | text       |                      |
-| key_doc        | boolean    | default true         |
+| user_id        | integer    | not null, foreign    |
 | created_at_et  | timestamp  |                      |
 | updated_at_et  | timestamp  |                      |
 ---
