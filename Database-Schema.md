@@ -1,5 +1,5 @@
 
-![database-schema](https://github.com/user-attachments/assets/d512a262-a49b-4f36-8133-8bd892f4e677)
+![database-schema](https://github.com/user-attachments/assets/bd7e2618-e6ed-4ce4-8ae0-05edd66e3f6c)
 
 ---
 ### Users Table
@@ -11,6 +11,9 @@
 | email            | text       | unique               |
 | password_hashed  | text       | more than 8 characters |
 | user_balance     | float      | default at 0         |
+| amount_to_be_credited    | float      | default at 0         |
+| amount_to_be_debited     | float      | default at 0         |
+| remaining_balance     | float      | default at 0         |
 | is_issuer        | boolean    | default False        |
 | company_id       | integer    | foreign              |
 | created_on_et    | date       |                      |
