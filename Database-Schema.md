@@ -15,7 +15,7 @@
 | amount_to_be_debited     | float      | default at 0         |
 | remaining_balance     | float      | default at 0         |
 | is_issuer        | boolean    | default False        |
-| company_id       | integer    | foreign, default at null              |
+| company_id       | integer    | foreign, default at 0             |
 | created_on_et    | date       |                      |
 | created_at_et    | timestamp  |                      |
 | updated_at_et    | timestamp  |                      |
