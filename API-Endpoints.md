@@ -50,8 +50,8 @@ Returns a list of all available instruments
           "website_url": "https://www.spacex.com",
           "instrument_name": "Series G Preferred Stock",
           "issued_on_et": "2022-11-15",
-          "type": "Equity",
-          "class": "Preferred Stock",
+          "type": "Preferred Stock",
+          "class": "A",
           "updated_value": 1200000000.00,
           "updated_issued_quantity": 5000000,
           "updated_price": 240.00,
@@ -74,8 +74,8 @@ Returns a list of all available instruments
           "website_url": "https://www.stripe.com",
           "instrument_name": "Series H Preferred Stock",
           "issued_on_et": "2023-01-20",
-          "type": "Equity",
-          "class": "Preferred Stock",
+          "type": "Preferred Stock",
+          "class": "B",
           "updated_value": 800000000.00,
           "updated_issued_quantity": 3000000,
           "updated_price": 266.67,
@@ -121,8 +121,8 @@ Returns details for a specific stock by `stockId`.
           "website_url": "https://www.spacex.com",
           "instrument_name": "Series G Preferred Stock",
           "issued_on_et": "2022-11-15",
-          "type": "Equity",
-          "class": "Preferred Stock",
+          "type": "Preferred Stock",
+          "class": "A",
           "updated_value": 1200000000.00,
           "updated_issued_quantity": 5000000,
           "updated_price": 240.00,
@@ -190,6 +190,19 @@ Returns all stocks in the current user's portfolio.
     ```
 
 ---
+SEPARATOR
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Add a Stock to Current User's Portfolio
 
