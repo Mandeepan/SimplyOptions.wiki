@@ -20,7 +20,7 @@
 <img width="1448" alt="Option Detail Page3" src="https://github.com/user-attachments/assets/903100f8-8427-4dc4-9064-431638f52518">
 
 ### User Dashboard Page
-<img width="1448" alt="Dashboard Page" src="https://github.com/user-attachments/assets/0d7e90f1-0841-4f8c-9eac-854744ee8f06">
+<img width="1448" alt="Dashboard Page" src="https://github.com/user-attachments/assets/3f18e3b9-0788-4be7-9b37-091b4bc98a9e">
 
 ### Issuer Panel
 <img width="1448" alt="Issuer Dashboard Page3" src="https://github.com/user-attachments/assets/e6ad8e0c-9460-4b19-84e0-170e34a2ef92">
