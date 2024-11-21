@@ -5,7 +5,7 @@
 <img width="1448" alt="Log In Page" src="https://github.com/user-attachments/assets/2a6d8f45-d745-433a-a874-07aa74dad2b9">
 
 ### Sign Up Page
-<img width="1448" alt="Sign Up Page" src="https://github.com/user-attachments/assets/0cbcddd6-8867-4ad8-8320-3d8b874f8cf9">
+<img width="1448" alt="Sign Up Page" src="https://github.com/user-attachments/assets/46d3d761-c503-49bb-b905-a1674f665c84">
 
 ### Landing Page
 <img width="1448" alt="Landing All Options Page" src="https://github.com/user-attachments/assets/be0d16a1-8d41-4575-a4b4-9041489d766b">
