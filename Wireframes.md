@@ -23,7 +23,7 @@
 <img width="1448" alt="Dashboard Page" src="https://github.com/user-attachments/assets/3f18e3b9-0788-4be7-9b37-091b4bc98a9e">
 
 ### Issuer Panel
-<img width="1448" alt="Issuer Dashboard Page3" src="https://github.com/user-attachments/assets/e6ad8e0c-9460-4b19-84e0-170e34a2ef92">
+<img width="1448" alt="Issuer Panel" src="https://github.com/user-attachments/assets/63594bf0-7728-41a3-830c-d9ee7152b22d">
 
 ### Create Company / Instrument Page
 <img width="1448" alt="Issuer Create Form" src="https://github.com/user-attachments/assets/77808961-87fd-49dd-b1ec-39b99fb289b3">
