@@ -10,12 +10,12 @@
 | last_name        | text       | not null             |
 | email            | text       | unique               |
 | password_hashed  | text       | more than 8 characters |
-| user_balance     | float      | default at 0         |
+| user_cash_balance     | float      | default at 0         |
 | amount_to_be_credited    | float      | default at 0         |
 | amount_to_be_debited     | float      | default at 0         |
 | remaining_balance     | float      | default at 0         |
 | is_issuer        | boolean    | default False        |
-| company_id       | integer    | foreign              |
+| company_id       | integer    | foreign, default at null              |
 | created_on_et    | date       |                      |
 | created_at_et    | timestamp  |                      |
 | updated_at_et    | timestamp  |                      |
