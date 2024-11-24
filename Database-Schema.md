@@ -1,5 +1,6 @@
 
-![database-schema](https://github.com/user-attachments/assets/bd7e2618-e6ed-4ce4-8ae0-05edd66e3f6c)
+![database-schema](https://github.com/user-attachments/assets/01bf594e-1e00-4cbf-8383-17c7b6ed10aa)
+
 
 ---
 ### Users Table
@@ -70,11 +71,14 @@
 | Field Name          | Data Type  | Specific Requirement |
 |---------------------|------------|----------------------|
 | id                  | integer    |                      |
-| offer_id            | integer    |                      |
-| listing_id          | integer    |                      |
-| status              | text       | default listed       |
-| transaction_date    | date       |                      |
-| transaction_fee     | float      |                      |
+| instrument_id       | integer    | not null, foreign    |
+| offer_id            | integer    | not null, foreign    |
+| listing_id          | integer    | not null, foreign    |
+| status              | text       | default Pending, can be Settled      |
+| transaction_price    | float(2)      |                      |
+| transaction_quantity | integer |                      |
+| settled_on_et    | date       |                      |
+| transaction_fee     | float (2)     |                      |
 | created_at_et       | timestamp  |                      |
 | updated_at_et       | timestamp  |                      |
 ---
@@ -82,7 +86,8 @@
 | Field Name     | Data Type  | Specific Requirement |
 |----------------|------------|----------------------|
 | id             | integer    |                      |
-| transaction_id | integer    | not null, foreign    |
+| listing_id | integer    | not null, foreign    |
+| offer_id | integer    | not null, foreign    |
 | doc_url        | text       |                      |
 | user_id        | integer    | not null, foreign    |
 | created_at_et  | timestamp  |                      |
