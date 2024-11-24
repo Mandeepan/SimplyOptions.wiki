@@ -28,13 +28,15 @@
 | short_description | text      |                      |
 | ai_prompt        | text       |                      |
 | founded_year     | integer    |                      |
-| identifier       | text       |                      |
+| api_identifier   | text       |                      |
 | location_identifiers | text   |                      |
 | categories       | text       |                      |
 | num_employees_enum | integer  |                      |
 | revenue_range    | text       |                      |
 | operating_status | text       |                      |
 | website_url      | text       |                      |
+| logo_url         | text       |                      |
+| investors        | text       |                      |
 | created_at_et    | timestamp  |                      |
 | updated_at_et    | timestamp  |                      |
 ---
@@ -46,11 +48,11 @@
 | instrument_name      | text       | not null             |
 | issuer_user_id       | integer    |                      |
 | issued_on_et         | date       |                      |
-| type                 | text       | not null             |
-| class                | text       | not null             |
+| instrument_type      | text       | not null             |
+| instrument_class     | text       | not null             |
 | updated_value        | float      |                      |
 | updated_issued_quantity | integer |                      |
-| updated_price        | float      | not null             |
+| updated_price        | float(2)   | not null             |
 | created_at_et        | timestamp  |                      |
 | updated_at_et        | timestamp  |                      |
 ---
