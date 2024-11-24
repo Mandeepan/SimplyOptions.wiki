@@ -61,8 +61,8 @@
 |---------------|------------|----------------------|
 | id            | integer    |                      |
 | instrument_id | integer    | not null, foreign    |
-| recorded_on_et | date      |                      |
-| recorded_price| float      |                      |
+| recorded_on_et | date      | not null                   |
+| recorded_price| float(2)      |                      |
 | created_at_et | timestamp  |                      |
 | updated_at_et | timestamp  |                      |
 ---
@@ -93,11 +93,11 @@
 |---------------------|------------|----------------------|
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
-| offer_user_id       | integer    |                      |
-| status              | text       |                      |
-| offered_price       | float      |                      |
-| initial_quantity    | integer    |                      |
-| remaining_quantity  | integer    |                      |
+| offer_user_id       | integer    | not null, foreign                      |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Completely Filled"                    |
+| offered_price       | float(2)   | not null                  |
+| initial_quantity    | integer    | not null              |
+| remaining_quantity  | integer    | default at initial_quantity                  |
 | offered_on_et       | date       |                      |
 | settled_on_et       | date       |                      |
 | created_at_et       | timestamp  |                      |
@@ -108,11 +108,11 @@
 |---------------------|------------|----------------------|
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
-| list_user_id        | integer    |                      |
-| status              | text       |                      |
-| listed_price        | float      |                      |
-| initial_quantity    | integer    |                      |
-| remaining_quantity  | integer    |                      |
+| listing_user_id        | integer    | not null, foreign    |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Completely Filled"                       |
+| listed_price        | float(2)   | not null                  |
+| initial_quantity    | integer    | not null                  |
+| remaining_quantity  | integer    | default at initial_quantity                     |
 | listed_on_et        | date       |                      |
 | settled_on_et       | date       |                      |
 | created_at_et       | timestamp  |                      |
