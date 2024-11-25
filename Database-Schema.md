@@ -74,7 +74,7 @@
 | instrument_id       | integer    | not null, foreign    |
 | offer_id            | integer    | not null, foreign    |
 | listing_id          | integer    | not null, foreign    |
-| status              | text       | default Pending, can be Settled      |
+| status              | text       | default Pending, can be Completed      |
 | transaction_price    | float(2)      |                      |
 | transaction_quantity | integer |                      |
 | settled_on_et    | date       |                      |
@@ -99,7 +99,7 @@
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
 | offer_user_id       | integer    | not null, foreign                      |
-| status              | text       | default ="Not Filled", can be "Partially Filled" or "Completely Filled"                    |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled"                    |
 | offered_price       | float(2)   | not null                  |
 | initial_quantity    | integer    | not null              |
 | remaining_quantity  | integer    | default at initial_quantity                  |
@@ -114,7 +114,7 @@
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
 | listing_user_id        | integer    | not null, foreign    |
-| status              | text       | default ="Not Filled", can be "Partially Filled" or "Completely Filled"                       |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled"                       |
 | listed_price        | float(2)   | not null                  |
 | initial_quantity    | integer    | not null                  |
 | remaining_quantity  | integer    | default at initial_quantity                     |
