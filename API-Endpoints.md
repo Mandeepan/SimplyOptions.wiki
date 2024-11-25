@@ -20,7 +20,7 @@ All endpoints (except for authentication-related endpoints) require a logged-in 
 
 # CURD Feature 1 : Instrument
 ---
-## 1.1 (DONE) Get All Instruments
+## 1.1 Get All Instruments
 
 Returns a list of all available instruments
 
@@ -90,7 +90,7 @@ Returns a list of all available instruments
 
 ---
 
-## 1.2 (DONE)Get Instrument Details By Insturment ID
+## 1.2 Get Instrument Details By Insturment ID
 
 Returns details for a specific stock by `stockId`.
 
@@ -164,7 +164,7 @@ Returns details for a specific stock by `stockId`.
 
 ---
 
-## 1.3 (DONE) Add A New Instrument
+## 1.3 Add A New Instrument
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `POST`
@@ -203,7 +203,7 @@ Returns details for a specific stock by `stockId`.
     }
     ```
 
-## 1.4 (DONE) Update An Instrument By Instrument ID
+## 1.4 Update An Instrument By Instrument ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `PATCH`
@@ -253,7 +253,7 @@ Returns details for a specific stock by `stockId`.
     }
     ```
 
-## 1.5 (DONE) Delete An Instrument
+## 1.5 Delete An Instrument
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `DELETE`
@@ -284,7 +284,7 @@ Returns details for a specific stock by `stockId`.
 ---
 # CURD Feature 2 : Company
 ---
-## 2.1  (DONE)Get Company Detail By Company ID
+## 2.1 Get Company Detail By Company ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
@@ -355,7 +355,7 @@ Returns details for a specific stock by `stockId`.
     }
     ```
 	
-## 2.2 (DONE) Add A New Company
+## 2.2 Add A New Company
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `POST`
@@ -407,7 +407,7 @@ Returns details for a specific stock by `stockId`.
     }
     ```
 	
-## 2.3 (DONE) Update Company Detail By Company ID
+## 2.3 Update Company Detail By Company ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `PATCH`
@@ -468,7 +468,7 @@ Returns details for a specific stock by `stockId`.
     }
     ```
 	
-## 2.4 (DONE) Delete A Company By Company ID
+## 2.4 Delete A Company By Company ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `DELETE`
