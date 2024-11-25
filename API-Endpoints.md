@@ -175,6 +175,7 @@ Returns details for a specific stock by `stockId`.
     ```json
     {
       "instrument_name": "Series G Preferred Stock",
+          "issuer_user_id":2,
 	  "issued_on_et": "2022-11-15",
 	  "instrument_type": "Preferred Stock",
 	  "instrument_class": "A",
