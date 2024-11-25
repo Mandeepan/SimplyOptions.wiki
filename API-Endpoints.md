@@ -18,7 +18,9 @@ All endpoints (except for authentication-related endpoints) require a logged-in 
 
 ---
 
-## Get All Instruments
+# CURD Feature 1 : Instrument
+---
+## 1.1 (DONE) Get All Instruments
 
 Returns a list of all available instruments
 
@@ -36,52 +38,49 @@ Returns a list of all available instruments
     {
       "instruments": [
         {
-          "id": 1,
-          "company_name": "SpaceX",
-          "short_description": "Leading private space exploration company focusing on rocket launches and space travel.",
-          "ai_prompt": "Provide a summary of SpaceX, including its recent innovations and future goals.",
-          "founded_year": 2002,
-          "identifier": "SPACEX-001",
-          "location_identifiers": "Hawthorne, California, USA",
-          "categories": ["Aerospace", "Defense", "Technology"],
-          "num_employees_enum": "5000-10000",
-          "revenue_range": "$2B-$5B",
-          "operating_status": "Active",
-          "website_url": "https://www.spacex.com",
-          "instrument_name": "Series G Preferred Stock",
-          "issued_on_et": "2022-11-15",
-          "type": "Preferred Stock",
-          "class": "A",
-          "updated_value": 1200000000.00,
-          "updated_issued_quantity": 5000000,
-          "updated_price": 240.00,
-          "highest_bid_price": 238.00,
-          "lowest_ask_price": 245.00,
-          "last_transaction_price": 242.50
+           "id":1
+		   "instrument_name": "Series G Preferred Stock",
+		   "issuer_user_id":2,
+           "issued_on_et": "2022-11-15",
+           "instrument_type": "Preferred Stock",
+           "instrument_class": "B",
+           "updated_value": 1200000000.00,
+           "updated_issued_quantity": 5000000,
+           "updated_price": 240.00,
+           "created_at_et":2024-11-24 19:07:47.961510,
+ 		   "updated_at_et":2024-11-24 19:07:47.961510,
+		   "company_id":1,
+           "company_name": "SpaceX",
+           "founded_year": 2002,
+           "location_identifiers": "Hawthorne, California, USA",
+           "num_employees_enum": "5000-10000",
+           "revenue_range": "$2B-$5B",
+           "operating_status": "Active",
+           "website_url": "https://www.spacex.com",
+           "logo_url":"",
+		   
         },
-        { 
-          "id": 2,
-          "company_name": "Stripe",
-          "short_description": "Leading online payment processing company providing financial infrastructure for the internet.",
-          "ai_prompt": "Provide a summary of Stripe, highlighting its growth and impact in the payment industry.",
-          "founded_year": 2010,
-          "identifier": "STRIPE-002",
-          "location_identifiers": "San Francisco, California, USA",
-          "categories": ["Fintech", "Payments", "Technology"],
-          "num_employees_enum": "2000-5000",
-          "revenue_range": "B-B",
-          "operating_status": "Active",
-          "website_url": "https://www.stripe.com",
-          "instrument_name": "Series H Preferred Stock",
-          "issued_on_et": "2023-01-20",
-          "type": "Preferred Stock",
-          "class": "B",
-          "updated_value": 800000000.00,
-          "updated_issued_quantity": 3000000,
-          "updated_price": 266.67,
-          "highest_bid_price": 260.00,
-          "lowest_ask_price": 270.00,
-          "last_transaction_price": 265.00
+        {
+           "id":2
+		   "instrument_name": "Series G Common Stock",
+		   "issuer_user_id":2,
+           "issued_on_et": "2022-11-15",
+           "instrument_type": "Common Stock",
+           "instrument_class": "A",
+           "updated_value": 2000000000.00,
+           "updated_issued_quantity": 10000000,
+           "updated_price": 200.00,
+           "created_at_et":2024-11-24 19:07:47.961510,
+ 		   "updated_at_et":2024-11-24 19:07:47.961510,
+		   "company_id":1,
+           "company_name": "SpaceX",
+           "founded_year": 2002,
+           "location_identifiers": "Hawthorne, California, USA",
+           "num_employees_enum": "5000-10000",
+           "revenue_range": "$2B-$5B",
+           "operating_status": "Active",
+           "website_url": "https://www.spacex.com",
+           "logo_url":"",
         }
       ]
     }
@@ -91,7 +90,7 @@ Returns a list of all available instruments
 
 ---
 
-## Get Instrument Details
+## 1.2 (DONE)Get Instrument Details By Insturment ID
 
 Returns details for a specific stock by `stockId`.
 
@@ -108,21 +107,11 @@ Returns details for a specific stock by `stockId`.
     ```json
     {
           "id": 1,
-          "company_name": "SpaceX",
-          "short_description": "Leading private space exploration company focusing on rocket launches and space travel.",
-          "ai_prompt": "Provide a summary of SpaceX, including its recent innovations and future goals.",
-          "founded_year": 2002,
-          "identifier": "SPACEX-001",
-          "location_identifiers": "Hawthorne, California, USA",
-          "categories": ["Aerospace", "Defense", "Technology"],
-          "num_employees_enum": "5000-10000",
-          "revenue_range": "$2B-$5B",
-          "operating_status": "Active",
-          "website_url": "https://www.spacex.com",
           "instrument_name": "Series G Preferred Stock",
+		  "issuer_user_id":2,
           "issued_on_et": "2022-11-15",
-          "type": "Preferred Stock",
-          "class": "A",
+          "instrument_type": "Preferred Stock",
+          "instrument_class": "A",
           "updated_value": 1200000000.00,
           "updated_issued_quantity": 5000000,
           "updated_price": 240.00,
@@ -131,18 +120,34 @@ Returns details for a specific stock by `stockId`.
           "last_transaction_price": 242.50,
           "instrument_prices": [
             {
-               "recorded_on": "2023-01-01",
+               "recorded_on_et": "2023-01-01",
               "recorded_price": 240.00
             },
             {
-              "recorded_on": "2023-02-01",
+              "recorded_on_et": "2023-02-01",
               "recorded_price": 242.00
             },
             {
-              "recorded_on": "2023-03-01",
+              "recorded_on_et": "2023-03-01",
               "recorded_price": 245.00
             }
-          ]
+          ],
+		  "company":{
+			  "company_id":1,
+	          "company_name": "SpaceX",
+	          "short_description": "Leading private space exploration company focusing on rocket launches and space travel.",
+	          "ai_prompt": "Provide a summary of SpaceX, including its recent innovations and future goals.",
+	          "founded_year": 2002,
+	          "api_identifier": "SPACEX-001",
+	          "location_identifiers": "Hawthorne, California, USA",
+	          "categories": ["Aerospace", "Defense", "Technology"],
+	          "num_employees_enum": "5000-10000",
+	          "revenue_range": "$2B-$5B",
+	          "operating_status": "Active",
+	          "website_url": "https://www.spacex.com",
+			  "logo_url":"",
+			  "investors": "Saudi Arabia's Public Investment Fund, Intesa Sanpaolo, Craft Ventures, Google, Sequoia Capital"
+		  }
         }
     ```
 
@@ -159,65 +164,23 @@ Returns details for a specific stock by `stockId`.
 
 ---
 
-## Get Current User's Portfolio Stocks
-
-Returns all stocks in the current user's portfolio.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `GET`
-  - **Route**: `/api/portfolio/current`
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "portfolio_stocks": [
-        {
-          "id": 1,
-          "ticker": "TSLA",
-          "company_name": "Tesla",
-          "image_url": "fake_image_of_graph.png",
-          "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-          "share_price": 245.56,
-          "Share_quantity": 2
-        }
-      ]
-    }
-    ```
-
----
-SEPARATOR
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Add a Stock to Current User's Portfolio
-
-Adds a specified stock to the current user's portfolio.
-
+## 1.3 (DONE) Add A New Instrument
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `POST`
-  - **Route**: `/api/portfolio/:stockId/current`
+  - **Route**: `/api/instruments`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
     ```json
     {
-      "num_shares": 2
+      "instrument_name": "Series G Preferred Stock",
+	  "issued_on_et": "2022-11-15",
+	  "instrument_type": "Preferred Stock",
+	  "instrument_class": "A",
+	  "updated_value": 1200000000.00,
+	  "updated_issued_quantity": 5000000,
+	  "updated_price": 240.00,
     }
     ```
 
@@ -228,97 +191,35 @@ Adds a specified stock to the current user's portfolio.
   - **Body**:
     ```json
     {
-      "id": 1,
-      "ticker": "TSLA",
-      "company_name": "Tesla",
-      "image_url": "fake_image_of_graph.png",
-      "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-      "updated_price": 245.56,
-      "Share_quantity": 2
+        "id": 1,
+        "instrument_name": "Series G Preferred Stock",
+	    "issuer_user_id":2,
+        "issued_on_et": "2022-11-15",
+        "instrument_type": "Preferred Stock",
+        "instrument_class": "A",
+        "updated_value": 1200000000.00,
+        "updated_issued_quantity": 5000000,
+        "updated_price": 240.00,
     }
     ```
 
-- **Error Response**:
-  - **Status Code**: `404`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "Stock couldn't be found"
-    }
-    ```
-
----
-
-## Delete a Stock from Current User's Portfolio
-
-Removes a specified stock from the current user's portfolio.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `DELETE`
-  - **Route**: `/api/portfolio/:stockId/current`
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "successfully deleted"
-    }
-    ```
-
-- **Error Response**:
-  - **Status Code**: `404`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "Stock couldn't be found"
-    }
-    ```
----
-
-## Delete all stocks from Current User's Portfolio
-
-Removes a specified stock from the current user's portfolio.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `DELETE`
-  - **Route**: `/api/portfolio/current`
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "successfully deleted"
-    }
-    ```
-
----
-
-## Update a Stock in Current User's Portfolio
-
-Updates the share quantity of a specified stock in the current user's portfolio.
-
+## 1.4 (DONE) Update An Instrument By Instrument ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `PATCH`
-  - **Route**: `/api/portfolio/:stockId/current`
+  - **Route**: `/api/instruments/:instrumentId`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
     ```json
     {
-      "num_shares": 3
+      "instrument_name": "Series G Preferred Stock",
+	  "issued_on_et": "2022-11-15",
+	  "instrument_type": "Preferred Stock",
+	  "instrument_class": "Class A",
+	  "updated_value": 1200000000.00,
+	  "updated_issued_quantity": 5000000,
+	  "updated_price": 240.00,
     }
     ```
 
@@ -329,13 +230,15 @@ Updates the share quantity of a specified stock in the current user's portfolio.
   - **Body**:
     ```json
     {
-      "id": 1,
-      "ticker": "TSLA",
-      "company_name": "Tesla",
-      "image_url": "fake_image_of_graph.png",
-      "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-      "updated_price": 245.56,
-      "Share_quantity": 3
+        "id": 1,
+        "instrument_name": "Series G Preferred Stock",
+	    "issuer_user_id":2,
+        "issued_on_et": "2022-11-15",
+        "instrument_type": "Preferred Stock",
+        "instrument_class": "Class A",
+        "updated_value": 1200000000.00,
+        "updated_issued_quantity": 5000000,
+        "updated_price": 240.00,
     }
     ```
 
@@ -346,92 +249,15 @@ Updates the share quantity of a specified stock in the current user's portfolio.
   - **Body**:
     ```json
     {
-      "message": "Stock couldn't be found"
+      "message": "Instrument couldn't be found"
     }
     ```
 
----
-
-## Get Current User's Watchlisted Stocks
-
-Returns all stocks in the current user's watchlist.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `GET`
-  - **Route**: `/api/watchlist/current`
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "watchlist_stocks": [
-        {
-          "id": 1,
-          "ticker": "TSLA",
-          "company_name": "Tesla",
-          "image_url": "fake_image_of_graph.png",
-          "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-          "updated_price": 245.56
-        }
-      ]
-    }
-    ```
-
----
-
----
-
-## Add a Stock to Current User's Watchlist
-
-Adds a specified stock to the current user's watchlist.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `POST`
-  - **Route**: `/api/watchlist/:stockId/current`
-
-- **Successful Response**:
-  - **Status Code**: `201`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "id": 1,
-      "ticker": "TSLA",
-      "company_name": "Tesla",
-      "image_url": "fake_image_of_graph.png",
-      "company_info": "Tesla, Inc., founded in 2003, is a leader in electric vehicles and clean energy...",
-      "updated_price": 245.56,
-      "Is_in_watchlist": true
-    }
-    ```
-
-- **Error Response**:
-  - **Status Code**: `404`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "Stock couldn't be found"
-    }
-    ```
-
----
-
-## Delete a Stock from Current User's Watchlist
-
-Removes a specified stock from the current user's watchlist.
-
+## 1.5 (DONE) Delete An Instrument
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `DELETE`
-  - **Route**: `/api/watchlist/:stockId/current`
+  - **Route**: `/api/instruments/:instrumentId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -440,7 +266,7 @@ Removes a specified stock from the current user's watchlist.
   - **Body**:
     ```json
     {
-      "message": "successfully deleted from watchlist"
+      "message": "successfully deleted"
     }
     ```
 
@@ -451,23 +277,18 @@ Removes a specified stock from the current user's watchlist.
   - **Body**:
     ```json
     {
-      "message": "Stock couldn't be found"
+      "message": "Instrument couldn't be found"
     }
     ```
 
 ---
-
-<!-- ## Get a Specific Stock's Historical Data -->
-
-<!-- Retrieves historical price data for a specific stock.
-
+# CURD Feature 2 : Company
+---
+## 2.1  (DONE)Get Company Detail By Company ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/stocks/:stockId/history`
-  - **Query Parameters** (optional):
-    - `start_date`: `YYYY-MM-DD`
-    - `end_date`: `YYYY-MM-DD`
+  - **Route**: `/api/companiess/:companyId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -476,111 +297,202 @@ Removes a specified stock from the current user's watchlist.
   - **Body**:
     ```json
     {
-      "historical_data": [
-        {
-          "date": "2024-01-01",
-          "open": 240.10,
-          "close": 245.56,
-          "high": 247.00,
-          "low": 238.50,
-          "volume": 1200000
-        }
-      ]
-    }
-    ```
-
-- **Error Response**:
-  - **Status Code**: `404`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "Stock couldn't be found"
-    }
-    ```
-
---- -->
-
-## Search for Stocks by Ticker or Company Name
-
-Searches for stocks based on a partial or full ticker symbol or company name.
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `GET`
-  - **Route**: `/api/stocks/search?input=<search string goes here>`
-  - **Query Parameters**:
-    - `query`: String (required, partial or full match of ticker or company name)
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "search_results": [
-        {
           "id": 1,
-          "ticker": "TSLA",
-          "company_name": "Tesla",
-          "image_url": "fake_image_of_graph.png",
-          "updated_price": 245.56
+          "company_name": "SpaceX",
+          "short_description": "Leading private space exploration company focusing on rocket launches and space travel.",
+          "ai_prompt": "Provide a summary of SpaceX, including its recent innovations and future goals.",
+          "founded_year": 2002,
+          "api_identifier": "SPACEX-001",
+          "location_identifiers": "Hawthorne, California, USA",
+          "categories": ["Aerospace", "Defense", "Technology"],
+          "num_employees_enum": "5000-10000",
+          "revenue_range": "$2B-$5B",
+          "operating_status": "Active",
+          "website_url": "https://www.spacex.com",
+          "logo_url":"",
+		  "investors": "Saudi Arabia's Public Investment Fund, Intesa Sanpaolo, Craft Ventures, Google, Sequoia Capital",
+          "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":2024-11-24 19:07:47.961510
+          "instruments": [
+            {
+	           "id":1
+			   "instrument_name": "Series G Preferred Stock",
+			   "issuer_user_id":2,
+	           "issued_on_et": "2022-11-15",
+	           "instrument_type": "Preferred Stock",
+	           "class": "B",
+	           "updated_value": 1200000000.00,
+	           "updated_issued_quantity": 5000000,
+	           "updated_price": 240.00,
+	           "created_at_et":2024-11-24 19:07:47.961510,
+	 		   "updated_at_et":2024-11-24 19:07:47.961510
+            },
+            {
+	           "id":2
+			   "instrument_name": "Series G Common Stock",
+			   "issuer_user_id":2,
+	           "issued_on_et": "2022-11-15",
+	           "instrument_type": "Common Stock",
+	           "class": "A",
+	           "updated_value": 2000000000.00,
+	           "updated_issued_quantity": 10000000,
+	           "updated_price": 200.00,
+	           "created_at_et":2024-11-24 19:07:47.961510,
+	 		   "updated_at_et":2024-11-24 19:07:47.961510
+            }
+          ]
         }
-      ]
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Company couldn't be found"
     }
     ```
-# User Details API Endpoints
+	
+## 2.2 (DONE) Add A New Company
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `POST`
+  - **Route**: `/api/companies`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "company_name": "Tesla.Inc",
+      "short_description": "",
+      "ai_prompt": "",
+      "founded_year": ,
+      "api_identifier": "",
+      "location_identifiers": "",
+      "categories": "",
+      "num_employees_enum": "",
+      "revenue_range": "",
+      "operating_status": "",
+      "website_url": "",
+      "logo_url":"",
+	  "investors": ""
+    }
+    ```
 
-## Get Current User's Details
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+          "id": 1,
+          "company_name": "SpaceX",
+          "short_description": "",
+          "ai_prompt": "",
+          "founded_year": ,
+          "api_identifier": "",
+          "location_identifiers": "",
+          "categories": "",
+          "num_employees_enum": "",
+          "revenue_range": "",
+          "operating_status": "",
+          "website_url": "",
+          "logo_url":"",
+		  "investors": "",
+          "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":2024-11-24 19:07:47.961510
+    }
+    ```
+	
+## 2.3 (DONE) Update Company Detail By Company ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `PATCH`
+  - **Route**: `/api/companies/:companyId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "company_name": "Tesla 2.Inc",
+      "short_description": "",
+      "ai_prompt": "",
+      "founded_year": ,
+      "api_identifier": "",
+      "location_identifiers": "",
+      "categories": "",
+      "num_employees_enum": "",
+      "revenue_range": "",
+      "operating_status": "",
+      "website_url": "",
+      "logo_url":"",
+	  "investors": ""
+    }
+    ```
 
-### Request
-- **Method**: `GET`
-- **URL**: `/api/users/current`
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "company_id":4
+      "company_name": "Tesla 2.Inc",
+      "short_description": "",
+      "ai_prompt": "",
+      "founded_year": ,
+      "api_identifier": "",
+      "location_identifiers": "",
+      "categories": "",
+      "num_employees_enum": "",
+      "revenue_range": "",
+      "operating_status": "",
+      "website_url": "",
+      "logo_url":"",
+	  "investors": ""
+    }
+    ```
 
-### Response
-- **Status Code**: `200`
-- **Headers**:
-  - `Content-Type`: `application/json`
-- **Body**:
-  ```json
-  {
-     "id": 1,
-     "username": "QuentinP",
-     "email": "quentinepace@gmail.com",
-     "cash_balance": 34562.86,
-     "createdAt": "2021-11-19 20:39:36"
-  }
-  ```
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Company couldn't be found"
+    }
+    ```
+	
+## 2.4 (DONE) Delete A Company By Company ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `DELETE`
+  - **Route**: `/api/Companies/:companyId`
 
-## Update Current User's Cash Balance
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "successfully deleted"
+    }
+    ```
 
-### Request
-- **Method**: `PATCH`
-- **URL**: `/api/users/current`
-- **Headers**: `Content-Type: application/json`
-- **Body**:
-  ```json
-  {
-     "New_balance": 2109.43
-  }
-  ```
-
-### Response
-- **Status Code**: `200`
-- **Headers**:
-  - `Content-Type`: `application/json`
-- **Body**:
-  ```json
-  {
-     "id": 1,
-     "username": "QuentinP",
-     "email": "quentinepace@gmail.com",
-     "cash_balance": 2109.43,
-     "createdAt": "2021-11-19 20:39:36"
-  }
-  
-
----
-
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Company couldn't be found"
+    }
+    ```
+	
