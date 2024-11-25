@@ -8,4 +8,6 @@ Welcome to the SimplyOptions wiki!
 
 * [Database Schema](https://github.com/Mandeepan/SimplyOptions/wiki/Database-Schema)
 
+* [API Endpoints](https://github.com/Mandeepan/SimplyOptions/wiki/API-Endpoints)
+
 
