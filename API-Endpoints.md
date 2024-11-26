@@ -500,7 +500,7 @@ Returns details for a specific stock by `stockId`.
 ---
 # Feature 3: User
 ---
-##3.1 Get A User By User ID
+## 3.1 Get A User By User ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
@@ -537,7 +537,7 @@ Returns details for a specific stock by `stockId`.
       "message": "User couldn't be found"
     }
     ```
-##3.2 Update A User By User ID
+## 3.2 Update A User By User ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `PATCH`
