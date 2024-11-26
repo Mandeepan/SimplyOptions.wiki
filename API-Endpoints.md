@@ -18,7 +18,7 @@ All endpoints (except for authentication-related endpoints) require a logged-in 
 
 ---
 
-# CURD Feature 1 : Instrument
+# Feature 1 : Instrument
 ---
 ## 1.1 Get All Instruments
 
@@ -284,7 +284,7 @@ Returns details for a specific stock by `stockId`.
     ```
 
 ---
-# CURD Feature 2 : Company
+# Feature 2 : Company
 ---
 ## 2.1 Get Company Detail By Company ID
 - **Require Authentication**: true
@@ -497,4 +497,89 @@ Returns details for a specific stock by `stockId`.
       "message": "Company couldn't be found"
     }
     ```
-	
+---
+# Feature 3: User
+---
+##3.1 Get A User By User ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/users/:userId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+          "id": 1,
+		  "first_name": "Elon",
+		  "last_name":"Musk",
+		  "email":elon@tesla.com,
+		  "password_hashed":"sbdfksjblksdfshghljfghflsdjghsldhgsdjgruiehvnc",
+		  "user_cash_balance":12000000.00,
+		  "amount_to_be_credited": 20000.00,
+		  "amount_to_be_debited": 0,
+		  "user_available_balance":11980000.00,
+		  "is_issuer":true,
+		  "company_id":1,          
+        }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+##3.2 Update A User By User ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `PATCH`
+  - **Route**: `/api/users/:userId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "is_issuer":false,
+		  "company_id":0, 
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+          "id": 1,
+		  "first_name": "Elon",
+		  "last_name":"Musk",
+		  "email":elon@tesla.com,
+		  "password_hashed":"sbdfksjblksdfshghljfghflsdjghsldhgsdjgruiehvnc",
+		  "user_cash_balance":12000000.00,
+		  "amount_to_be_credited": 20000.00,
+		  "amount_to_be_debited": 0,
+		  "user_available_balance":11980000.00,
+		  "is_issuer":false,
+		  "company_id":null,  
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+  
