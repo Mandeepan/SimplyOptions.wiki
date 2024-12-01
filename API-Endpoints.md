@@ -583,3 +583,30 @@ Returns details for a specific stock by `stockId`.
       "message": "User couldn't be found"
     }
   
+## 3.3 Delete A User by User ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `DELETE`
+  - **Route**: `/api/users/:userId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "successfully deleted"
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
