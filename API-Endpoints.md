@@ -618,7 +618,7 @@ This is used to display all listings for a specific instrument on the detail pag
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/listings/:instrumentId`
+  - **Route**: `/api/listings/instruments/:instrumentId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -672,7 +672,7 @@ This is used to display all existing listings on the user dashboard page.
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/listings/:userId`
+  - **Route**: `/api/listings/users/:userId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -848,7 +848,7 @@ This is used to display all offerings for a specific instrument on the detail pa
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/offerings/:instrumentId`
+  - **Route**: `/api/offerings/instruments/:instrumentId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -902,7 +902,7 @@ This is used to display all existing offerings on the user dashboard page.
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/offerings/:userId`
+  - **Route**: `/api/offerings/users/:userId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -1078,7 +1078,7 @@ This is used to display all transactions( both settled and pending approval ones
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/transactions/:companyId`
+  - **Route**: `/api/transactions/companies/:companyId`
 
 - **Successful Response**:
   - **Status Code**: `200`
@@ -1130,10 +1130,11 @@ This is used to display all transactions( both settled and pending approval ones
     ```
 ## 6.2 Get All Transactions By User ID
 This is used display all historical transactions in the user dashboard page
+
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
-  - **Route**: `/api/transactions/:userId`
+  - **Route**: `/api/transactions/users/:userId`
 
 - **Successful Response**:
   - **Status Code**: `200`
