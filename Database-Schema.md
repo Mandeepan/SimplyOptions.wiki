@@ -48,7 +48,7 @@
 | company_id           | integer    | not null, foreign    |
 | instrument_name      | text       | not null             |
 | issuer_user_id       | integer    |                      |
-| issued_on_et         | date       |                      |
+| issued_on_et         | date       | not null             |
 | instrument_type      | text       | not null             |
 | instrument_class     | text       | not null             |
 | updated_value        | float      |                      |
