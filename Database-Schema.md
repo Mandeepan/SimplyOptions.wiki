@@ -99,7 +99,7 @@
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
 | offer_user_id       | integer    | not null, foreign                      |
-| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled"                    |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled" or "Reserved"                    |
 | offered_price       | float(2)   | not null                  |
 | initial_quantity    | integer    | not null              |
 | remaining_quantity  | integer    | default at initial_quantity                  |
@@ -114,7 +114,7 @@
 | id                  | integer    |                      |
 | instrument_id       | integer    | not null, foreign    |
 | listing_user_id        | integer    | not null, foreign    |
-| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled"                       |
+| status              | text       | default ="Not Filled", can be "Partially Filled" or "Filled" or "Reserved"                     |
 | listed_price        | float(2)   | not null                  |
 | initial_quantity    | integer    | not null                  |
 | remaining_quantity  | integer    | default at initial_quantity                     |
