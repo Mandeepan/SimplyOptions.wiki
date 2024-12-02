@@ -951,7 +951,7 @@ This is used to display all existing offerings on the user dashboard page.
     ```
 
 ## 5.3 Post A New Offering By Instrument ID
-This is used to add a new listing on the intrument detail page.
+This is used to add a new offering on the intrument detail page.
 
 - **Require Authentication**: true
 - **Request**:
@@ -1042,7 +1042,7 @@ This is used in the User Dashboard to modify open offerings
     }
   
 ## 5.4 Delete An Offering By Offering ID
-This is used in the user dashboard section to delete a selected open listing
+This is used in the user dashboard section to delete a selected open offering
 
 - **Require Authentication**: true
 - **Request**:
@@ -1070,3 +1070,251 @@ This is used in the user dashboard section to delete a selected open listing
       "message": "Offering couldn't be found"
     }
     ```
+
+# Feature 6: Transactions
+## 6.1 Get All Transactions By Company ID
+This is used to display all transactions( both settled and pending approval ones) in Issuer Panel
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/transactions/:companyId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "transactions":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "status":"Pending",
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+		  "settled_on_et":Null,
+		  "transaction_fee":0,
+		  "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 1,
+		  "offer_id": 1,
+		  "listing_id": 3,
+		  "status":"Completed",
+		  "transaction_price":10.00,
+		  "transaction_quantity": 1000,
+		  "settled_on_et":"2024-02-01",
+		  "transaction_fee":150,
+		  "created_at_et":2024-01-24 19:07:47.961510,
+		  "updated_at_et":2024-02-01 11:10:02.153864
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Company couldn't be found"
+    }
+    ```
+## 6.2 Get All Transactions By User ID
+This is used display all historical transactions in the user dashboard page
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/transactions/:userId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "transactions":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "status":"Pending",
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+		  "settled_on_et":Null,
+		  "transaction_fee":0,
+		  "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 1,
+		  "offer_id": 1,
+		  "listing_id": 3,
+		  "status":"Completed",
+		  "transaction_price":10.00,
+		  "transaction_quantity": 1000,
+		  "settled_on_et":"2024-02-01",
+		  "transaction_fee":150,
+		  "created_at_et":2024-01-24 19:07:47.961510,
+		  "updated_at_et":2024-02-01 11:10:02.153864
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
+## 6.3 Add A New Transactions
+This is used in the Instrument Detail Page when user chose to take an offer or offer to an open sell listing.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `POST`
+  - **Route**: `/api/transactions`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "status":"Pending",
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+		  "settled_on_et":Null,
+		  "transaction_fee":0,
+		  "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":
+    }
+    ```
+
+## 6.4 Update A Pending Transaction by Transaction ID
+This is used in the issuer panel, an issuer to approve or reject the transaction.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `PATCH`
+  - **Route**: `/api/tranasctions/:tranasctionId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "status":"Completed",
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "status":"Completed",
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+		  "settled_on_et":2024-12-01,
+		  "transaction_fee":60,
+		  "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":2024-12-01 19:07:47.961510
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Transaction couldn't be found"
+    }
+
+
+## 6.5 Delete Transaction By Transaction ID
+This is used in the user dashboard page where user can cancel the selected pending transaction.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `DELETE`
+  - **Route**: `/api/transactions/:transactionId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "successfully deleted"
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Transaction couldn't be found"
+    }
+    ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
