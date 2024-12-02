@@ -726,7 +726,7 @@ This is used to add a new listing on the intrument detail page.
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `POST`
-  - **Route**: `/api/listings/:intrumentId`
+  - **Route**: `/api/listings/instruments/:intrumentId`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
@@ -765,7 +765,7 @@ This is used to add a new listing on the intrument detail page.
       "message": "Instrument couldn't be found"
     }
     ```
-## 4.3 Update A Listing By Listing ID
+## 4.4 Update A Listing By Listing ID
 This is used in the User Dashboard to modify open listings
 
 - **Require Authentication**: true
@@ -811,7 +811,7 @@ This is used in the User Dashboard to modify open listings
       "message": "Listing couldn't be found"
     }
   
-## 4.4 Delete A Listing By Listing ID
+## 4.5 Delete A Listing By Listing ID
 This is used in the user dashboard section to delete a selected open listing
 
 - **Require Authentication**: true
@@ -956,7 +956,7 @@ This is used to add a new offering on the intrument detail page.
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `POST`
-  - **Route**: `/api/offerings/:intrumentId`
+  - **Route**: `/api/offerings/instruments/:intrumentId`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
@@ -995,7 +995,7 @@ This is used to add a new offering on the intrument detail page.
       "message": "Instrument couldn't be found"
     }
     ```
-## 5.3 Update An Offering By Offering ID
+## 5.4 Update An Offering By Offering ID
 This is used in the User Dashboard to modify open offerings
 
 - **Require Authentication**: true
@@ -1041,7 +1041,7 @@ This is used in the User Dashboard to modify open offerings
       "message": "Offering couldn't be found"
     }
   
-## 5.4 Delete An Offering By Offering ID
+## 5.5 Delete An Offering By Offering ID
 This is used in the user dashboard section to delete a selected open offering
 
 - **Require Authentication**: true
