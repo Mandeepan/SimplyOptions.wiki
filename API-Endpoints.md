@@ -610,3 +610,463 @@ Returns details for a specific stock by `stockId`.
       "message": "User couldn't be found"
     }
     ```
+	
+# Feature 4: Listings 
+## 4.1 Get all listings by Instrument ID
+This is used to display all listings for a specific instrument on the detail page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/listings/:instrumentId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "listings":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "listing_user_id": 2,
+		  "status":"Not Filled",
+		  "listed_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "listed_on_et":"2023-12-01",
+		  "settled_on_et":Null
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 1,
+		  "listing_user_id": 5,
+		  "status":"Partially Filled",
+		  "listed_price":10.00,
+		  "initial_quantity": 200,
+		  "remaining_quantity":100,
+		  "listed_on_et":"2024-01-01",
+		  "settled_on_et":Null
+		  },
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Instrument couldn't be found"
+    }
+    ```
+
+## 4.2 Get all listings by User ID
+This is used to display all existing listings on the user dashboard page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/listings/:userId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "listings":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "listing_user_id": 2,
+		  "status":"Not Filled",
+		  "listed_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "listed_on_et":"2023-12-01",
+		  "settled_on_et":Null
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 20,
+		  "listing_user_id": 2,
+		  "status":"Partially Filled",
+		  "listed_price":18.00,
+		  "initial_quantity": 400,
+		  "remaining_quantity":100,
+		  "listed_on_et":"2024-04-01",
+		  "settled_on_et":Null
+		  },
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
+## 4.3 Post A New Listing By Instrument ID
+This is used to add a new listing on the intrument detail page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `POST`
+  - **Route**: `/api/listings/:intrumentId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "listed_price":12.00,
+		  "initial_quantity": 100,
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "listing_user_id": 2,
+		  "status":"Not Filled",
+		  "listed_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "listed_on_et":"2023-12-01",
+		  "settled_on_et":Null
+    }
+    ```
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Instrument couldn't be found"
+    }
+    ```
+## 4.3 Update A Listing By Listing ID
+This is used in the User Dashboard to modify open listings
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `PATCH`
+  - **Route**: `/api/listings/:listingId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "listed_price":11.00,
+	  "initial_quantity": 150,
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "id": 1,
+	  "instrument_id": 1,
+	  "listing_user_id": 2,
+	  "status":"Not Filled",
+	  "listed_price":11.00,
+	  "initial_quantity": 150,
+	  "remaining_quantity":150,
+	  "listed_on_et":"2024-12-01",
+	  "settled_on_et":Null 
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Listing couldn't be found"
+    }
+  
+## 4.4 Delete A Listing By Listing ID
+This is used in the user dashboard section to delete a selected open listing
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `DELETE`
+  - **Route**: `/api/listings/:listingId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "successfully deleted"
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Listing couldn't be found"
+    }
+    ```
+
+# Feature 5: Offerings
+## 5.1 Get All Offerings by Instrument ID
+This is used to display all offerings for a specific instrument on the detail page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/offerings/:instrumentId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "offerings":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_user_id": 2,
+		  "status":"Not Filled",
+		  "offered_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "offered_on_et":"2023-12-01",
+		  "settled_on_et":Null
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 1,
+		  "offer_user_id": 5,
+		  "status":"Partially Filled",
+		  "offered_price":10.00,
+		  "initial_quantity": 200,
+		  "remaining_quantity":100,
+		  "offered_on_et":"2024-01-01",
+		  "settled_on_et":Null
+		  },
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Instrument couldn't be found"
+    }
+    ```
+
+## 5.2 Get All Offerings by User ID
+This is used to display all existing offerings on the user dashboard page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/offerings/:userId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "offerings":[
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_user_id": 2,
+		  "status":"Not Filled",
+		  "offered_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "offered_on_et":"2023-12-01",
+		  "settled_on_et":Null
+		  },
+	      {
+		  "id": 2,
+		  "instrument_id": 20,
+		  "loffer_user_id": 2,
+		  "status":"Partially Filled",
+		  "loffered_price":18.00,
+		  "initial_quantity": 400,
+		  "remaining_quantity":100,
+		  "offered_on_et":"2024-04-01",
+		  "settled_on_et":Null
+		  },
+		  
+       ]
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
+## 5.3 Post A New Offering By Instrument ID
+This is used to add a new listing on the intrument detail page.
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `POST`
+  - **Route**: `/api/offerings/:intrumentId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "offered_price":12.00,
+		  "initial_quantity": 100,
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_user_id": 2,
+		  "status":"Not Filled",
+		  "offered_price":12.00,
+		  "initial_quantity": 100,
+		  "remaining_quantity":100,
+		  "offered_on_et":"2023-12-01",
+		  "settled_on_et":Null
+    }
+    ```
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Instrument couldn't be found"
+    }
+    ```
+## 5.3 Update An Offering By Offering ID
+This is used in the User Dashboard to modify open offerings
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `PATCH`
+  - **Route**: `/api/offerings/:offeringId`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "offered_price":11.00,
+	  "initial_quantity": 150,
+    }
+    ```
+
+- **Successful Response**:
+  - **Status Code**: `201`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+	  "id": 1,
+	  "instrument_id": 1,
+	  "offer_user_id": 2,
+	  "status":"Not Filled",
+	  "offered_price":11.00,
+	  "initial_quantity": 150,
+	  "remaining_quantity":150,
+	  "offered_on_et":"2024-12-01",
+	  "settled_on_et":Null 
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Offering couldn't be found"
+    }
+  
+## 5.4 Delete An Offering By Offering ID
+This is used in the user dashboard section to delete a selected open listing
+
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `DELETE`
+  - **Route**: `/api/offerings/:offeringId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "successfully deleted"
+    }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Offering couldn't be found"
+    }
+    ```
