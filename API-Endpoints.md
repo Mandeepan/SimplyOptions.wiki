@@ -1121,7 +1121,15 @@ This is used to display all transactions( both settled and pending approval ones
 		  "settled_on_et":Null,
 		  "transaction_fee":0,
 		  "created_at_et":2024-11-24 19:07:47.961510,
-		  "updated_at_et":
+		  "updated_at_et":2024-11-24 19:07:47.961510,
+		  "offer_user_id": 1, 
+		  "offer_user_first_name": "XX",
+		  "offer_user_last_name":"YY",
+		  "offer_user_email":"XX.YY@gmail.com",
+		  "listing_user_id": 2, 
+		  "listing_user_first_name": "XX",
+		  "listing_user_last_name":"YY",
+		  "listing_user_email":"XX.YY@gmail.com",
 		  },
 	      {
 		  "id": 2,
@@ -1134,7 +1142,15 @@ This is used to display all transactions( both settled and pending approval ones
 		  "settled_on_et":"2024-02-01",
 		  "transaction_fee":150,
 		  "created_at_et":2024-01-24 19:07:47.961510,
-		  "updated_at_et":2024-02-01 11:10:02.153864
+		  "updated_at_et":2024-02-01 11:10:02.153864,
+		  "offer_user_id": 1, 
+		  "offer_user_first_name": "XX",
+		  "offer_user_last_name":"YY",
+		  "offer_user_email":"XX.YY@gmail.com",
+		  "listing_user_id": 2, 
+		  "listing_user_first_name": "XX",
+		  "listing_user_last_name":"YY",
+		  "listing_user_email":"XX.YY@gmail.com",
 		  
        ]
     }
@@ -1206,8 +1222,90 @@ This is used display all historical transactions in the user dashboard page
       "message": "User couldn't be found"
     }
     ```
+	
+## 6.3 (Get)Check If PendingTransactions by Listing ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/transactions/listings/:listingId`
 
-## 6.3 Add A New Transactions
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "Messsage":True
+    }
+    ```
+
+## 6.4 (Get)Check If PendingTransactions by Offer ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/transactions/offers/:offerId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+       "Messsage":True
+    }
+    ```
+
+	
+## 6.5 Get One Transaction by Transaction ID
+- **Require Authentication**: true
+- **Request**:
+  - **Method**: `GET`
+  - **Route**: `/api/transactions/trasactionId`
+
+- **Successful Response**:
+  - **Status Code**: `200`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+	      {
+		  "id": 1,
+		  "instrument_id": 1,
+		  "offer_id": 2,
+		  "listing_id": 5,
+		  "status":"Pending",
+		  "transaction_price":12.00,
+		  "transaction_quantity": 100,
+		  "settled_on_et":Null,
+		  "transaction_fee":0,
+		  "created_at_et":2024-11-24 19:07:47.961510,
+		  "updated_at_et":,
+		  "offer_user_id": 1, 
+		  "offer_user_first_name": "XX",
+		  "offer_user_last_name":"YY",
+		  "offer_user_email":"XX.YY@gmail.com",
+		  "listing_user_id": 2, 
+		  "listing_user_first_name": "XX",
+		  "listing_user_last_name":"YY",
+		  "listing_user_email":"XX.YY@gmail.com",
+		  }
+    ```
+
+- **Error Response**:
+  - **Status Code**: `404`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Transaction couldn't be found"
+    }
+    ```
+	
+
+## 6.6 Add A New Transactions
 This is used in the Instrument Detail Page when user chose to take an offer or offer to an open sell listing.
 
 - **Require Authentication**: true
@@ -1248,7 +1346,7 @@ This is used in the Instrument Detail Page when user chose to take an offer or o
     }
     ```
 
-## 6.4 Update A Pending Transaction by Transaction ID
+## 6.7 Update A Pending Transaction by Transaction ID
 This is used in the issuer panel, an issuer to approve or reject the transaction.
 
 - **Require Authentication**: true
@@ -1296,7 +1394,7 @@ This is used in the issuer panel, an issuer to approve or reject the transaction
     }
 
 
-## 6.5 Delete Transaction By Transaction ID
+## 6.8 Delete Transaction By Transaction ID
 This is used in the user dashboard page where user can cancel the selected pending transaction.
 
 - **Require Authentication**: true
