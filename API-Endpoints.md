@@ -734,6 +734,7 @@ This is used to add a new listing on the intrument detail page.
     {
 		  "listed_price":12.00,
 		  "initial_quantity": 100,
+		  "listing_user_id": 2,
     }
     ```
 
@@ -964,6 +965,7 @@ This is used to add a new offering on the intrument detail page.
     {
 		  "offered_price":12.00,
 		  "initial_quantity": 100,
+		  "offer_user_id": 2,
     }
     ```
 
