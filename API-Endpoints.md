@@ -790,7 +790,7 @@ This is used in the User Dashboard to modify open listings
     ```json
     {
 	  "listed_price":11.00,
-	  "initial_quantity": 150,
+	  "remaining_quantity": 150,
     }
     ```
 
@@ -1030,7 +1030,7 @@ This is used in the User Dashboard to modify open offerings
     ```json
     {
 	  "offered_price":11.00,
-	  "initial_quantity": 150,
+	  "remaining_quantity": 150,
     }
     ```
 
