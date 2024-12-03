@@ -757,6 +757,17 @@ This is used to add a new listing on the intrument detail page.
     }
     ```
 - **Error Response**:
+
+  - **Status Code**: `400`
+   - **Headers**:
+     - `Content-Type: application/json`
+   - **Body**:
+     ```json
+     {
+       "message": "Invalid request data"
+     }
+     ```
+
   - **Status Code**: `404`
   - **Headers**:
     - `Content-Type: application/json`
@@ -988,6 +999,15 @@ This is used to add a new offering on the intrument detail page.
     }
     ```
 - **Error Response**:
+  - **Status Code**: `400`
+   - **Headers**:
+     - `Content-Type: application/json`
+   - **Body**:
+     ```json
+     {
+       "message": "Invalid request data"
+     }
+     ```
   - **Status Code**: `404`
   - **Headers**:
     - `Content-Type: application/json`
