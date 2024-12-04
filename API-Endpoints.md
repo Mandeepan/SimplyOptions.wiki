@@ -1130,6 +1130,8 @@ This is used to display all transactions( both settled and pending approval ones
 		  "listing_user_first_name": "XX",
 		  "listing_user_last_name":"YY",
 		  "listing_user_email":"XX.YY@gmail.com",
+		  	"instrument_name":"Open AI Common Share",
+		  "company_name": "Open AI",
 		  },
 	   ],
 	   "non_pending_transactions":[
@@ -1153,6 +1155,8 @@ This is used to display all transactions( both settled and pending approval ones
 		  "listing_user_first_name": "XX",
 		  "listing_user_last_name":"YY",
 		  "listing_user_email":"XX.YY@gmail.com",
+		  	"instrument_name":"Open AI Common Share",
+		  "company_name": "Open AI",
 		  
        ]
     }
@@ -1196,11 +1200,15 @@ This is used display all historical transactions in the user dashboard page
 		  "settled_on_et":Null,
 		  "transaction_fee":0,
 		  "created_at_et":2024-11-24 19:07:47.961510,
-		  "updated_at_et":
+		  "updated_at_et":2024-11-24 19:07:47.961510,
+		  	"instrument_name":"Open AI Common Share",
+		  "company_name": "Open AI",
+		  "Position":"Sell"
 		  },
 	      {
 		  "id": 2,
 		  "instrument_id": 1,
+		  "instrument_name":"Open AI Common Share"
 		  "offer_id": 1,
 		  "listing_id": 3,
 		  "status":"Completed",
@@ -1209,8 +1217,10 @@ This is used display all historical transactions in the user dashboard page
 		  "settled_on_et":"2024-02-01",
 		  "transaction_fee":150,
 		  "created_at_et":2024-01-24 19:07:47.961510,
-		  "updated_at_et":2024-02-01 11:10:02.153864
-		  
+		  "updated_at_et":2024-02-01 11:10:02.153864,
+  		   "instrument_name":"Open AI Common Share",
+		  "company_name": "Open AI",
+		  "Position":"Buy"
        ]
     }
     ```
@@ -1297,6 +1307,8 @@ With the input offer ID, if there's any pending transactions related to that id,
 		  "listing_user_first_name": "XX",
 		  "listing_user_last_name":"YY",
 		  "listing_user_email":"XX.YY@gmail.com",
+		  	"instrument_name":"Open AI Common Share",
+		  "company_name": "Open AI",
 		  }
     ```
 
