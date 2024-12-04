@@ -1094,7 +1094,7 @@ This is used in the user dashboard section to delete a selected open offering
     ```
 
 # Feature 6: Transactions
-## 6.1 Get All Transactions By Company ID
+## 6.1 Get All [Settled] Transactions By Company ID
 This is used to display all transactions( both settled and pending approval ones) in Issuer Panel
 
 - **Require Authentication**: true
@@ -1109,7 +1109,7 @@ This is used to display all transactions( both settled and pending approval ones
   - **Body**:
     ```json
     {
-       "transactions":[
+       "pending_transactions":[
 	      {
 		  "id": 1,
 		  "instrument_id": 1,
@@ -1131,6 +1131,8 @@ This is used to display all transactions( both settled and pending approval ones
 		  "listing_user_last_name":"YY",
 		  "listing_user_email":"XX.YY@gmail.com",
 		  },
+	   ],
+	   "non_pending_transactions":[
 	      {
 		  "id": 2,
 		  "instrument_id": 1,
@@ -1166,6 +1168,7 @@ This is used to display all transactions( both settled and pending approval ones
       "message": "Company couldn't be found"
     }
     ```
+
 ## 6.2 Get All Transactions By User ID
 This is used display all historical transactions in the user dashboard page
 
@@ -1224,6 +1227,8 @@ This is used display all historical transactions in the user dashboard page
     ```
 	
 ## 6.3 (Get)Check If PendingTransactions by Listing ID
+With the input listing ID, if there's any pending transactions related to that id, return true otherwise false
+
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
@@ -1241,6 +1246,8 @@ This is used display all historical transactions in the user dashboard page
     ```
 
 ## 6.4 (Get)Check If PendingTransactions by Offer ID
+With the input offer ID, if there's any pending transactions related to that id, return true otherwise false
+
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
