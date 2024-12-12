@@ -75,7 +75,7 @@
 | instrument_id       | integer    | not null, foreign    |
 | offer_id            | integer    | not null, foreign    |
 | listing_id          | integer    | not null, foreign    |
-| status              | text       | default Pending, can be Completed or Rejected     |
+| status              | text       | default Pending, can be Completed or Rejected or Canceled    |
 | transaction_price    | float(2)      |                      |
 | transaction_quantity | integer |                      |
 | settled_on_et    | date       |                      |
