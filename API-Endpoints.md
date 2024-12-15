@@ -613,7 +613,7 @@ Returns details for a specific stock by `stockId`.
 	
 # Feature 4: Listings 
 ## 4.1 Get all listings by Instrument ID
-This is used to display all listings for a specific instrument on the detail page.
+This is used to display all pending listings for a specific instrument on the detail page.
 
 - **Require Authentication**: true
 - **Request**:
@@ -667,7 +667,7 @@ This is used to display all listings for a specific instrument on the detail pag
     ```
 
 ## 4.2 Get all listings by User ID
-This is used to display all existing listings on the user dashboard page.
+This is used to display all pending(remaining quantity is not zero) listings on the user dashboard page.
 
 - **Require Authentication**: true
 - **Request**:
@@ -774,7 +774,10 @@ This is used to add a new listing on the intrument detail page.
   - **Body**:
     ```json
     {
-      "message": "Instrument couldn't be found"
+      "message": "Instrument couldn't be found" // or
+	  "message": "Failed to process : User has open offer for this instrument and not fully filled yet." // or
+	  "message": "Failed to process : User has open listing for this instrument and not fully filled yet."// or
+	  "message": "Failed to process : Issuer role account can not list the company's own instrument."
     }
     ```
 ## 4.4 Update A Listing By Listing ID
@@ -820,11 +823,13 @@ This is used in the User Dashboard to modify open listings
   - **Body**:
     ```json
     {
-      "message": "Listing couldn't be found"
+      "message": "Listing couldn't be found" // or
+	  "message": "Failed to process : This listing is linked to a pending transaction, please cancel that transaction before updating this listing."
     }
   
 ## 4.5 Delete A Listing By Listing ID
 This is used in the user dashboard section to delete a selected open listing
+Please note: this is not a hard delete, the record will remain in the database with status marked as "Soft Deleted"
 
 - **Require Authentication**: true
 - **Request**:
@@ -855,7 +860,7 @@ This is used in the user dashboard section to delete a selected open listing
 
 # Feature 5: Offerings
 ## 5.1 Get All Offerings by Instrument ID
-This is used to display all offerings for a specific instrument on the detail page.
+This is used to display all pending offerings for a specific instrument on the detail page.
 
 - **Require Authentication**: true
 - **Request**:
@@ -909,7 +914,7 @@ This is used to display all offerings for a specific instrument on the detail pa
     ```
 
 ## 5.2 Get All Offerings by User ID
-This is used to display all existing offerings on the user dashboard page.
+This is used to display all pending(remaining quantity is not zero) offerings on the user dashboard page.
 
 - **Require Authentication**: true
 - **Request**:
@@ -1005,7 +1010,11 @@ This is used to add a new offering on the intrument detail page.
    - **Body**:
      ```json
      {
-       "message": "Invalid request data"
+       "message": "Invalid request data" // or
+	   "message": "Failed to process : User has open offer for this instruments and not fully filled yet." //or
+	    "message": "Failed to process : Issuer role account can not list offer to the company's own instrument." //or
+		"message": "Failed to process : User available balance is not sufficient for offered value."// or
+		"message": "Failed to process : User has open listing for this instrument and not fully filled yet."
      }
      ```
   - **Status Code**: `404`
@@ -1060,11 +1069,14 @@ This is used in the User Dashboard to modify open offerings
   - **Body**:
     ```json
     {
-      "message": "Offering couldn't be found"
+      "message": "Offering couldn't be found" // or
+	  "message": "Failed to process : User available balance is not sufficient to cover the updated offer value." // or
+	  "message": "Failed to process : This offer is linked to a pending transaction, please cancel that transaction before updating this offer."
     }
   
 ## 5.5 Delete An Offering By Offering ID
 This is used in the user dashboard section to delete a selected open offering
+Please note: this is not a hard delete, the record will remain in the database with status marked as "Soft Deleted"
 
 - **Require Authentication**: true
 - **Request**:
@@ -1089,7 +1101,8 @@ This is used in the user dashboard section to delete a selected open offering
   - **Body**:
     ```json
     {
-      "message": "Offering couldn't be found"
+      "message": "Offering couldn't be found"// or
+	  "message": "Failed to process : This offer is linked to a pending transaction, please cancel that transaction before deleting this offer."
     }
     ```
 
@@ -1162,14 +1175,15 @@ This is used to display all transactions( both settled and pending approval ones
     }
     ```
 
-- **Error Response**:
-  - **Status Code**: `404`
+- **Sucessful Response but with empty arrays**:
+  - **Status Code**: `200`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
     ```json
     {
-      "message": "Company couldn't be found"
+      "pending_transactions": [],
+	  "non_pending_transactions":[]
     }
     ```
 
@@ -1225,57 +1239,20 @@ This is used display all historical transactions in the user dashboard page
     }
     ```
 
-- **Error Response**:
-  - **Status Code**: `404`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-      "message": "User couldn't be found"
-    }
-    ```
-	
-## 6.3 (Get)Check If PendingTransactions by Listing ID
-With the input listing ID, if there's any pending transactions related to that id, return true otherwise false
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `GET`
-  - **Route**: `/api/transactions/listings/:listingId`
-
-- **Successful Response**:
+- **Successful Empty Response**:
   - **Status Code**: `200`
   - **Headers**:
     - `Content-Type: application/json`
   - **Body**:
     ```json
     {
-       "Messsage":True
+      "transactions": []
     }
     ```
-
-## 6.4 (Get)Check If PendingTransactions by Offer ID
-With the input offer ID, if there's any pending transactions related to that id, return true otherwise false
-
-- **Require Authentication**: true
-- **Request**:
-  - **Method**: `GET`
-  - **Route**: `/api/transactions/offers/:offerId`
-
-- **Successful Response**:
-  - **Status Code**: `200`
-  - **Headers**:
-    - `Content-Type: application/json`
-  - **Body**:
-    ```json
-    {
-       "Messsage":True
-    }
-    ```
+	
 
 	
-## 6.5 Get One Transaction by Transaction ID
+## 6.3 Get One Transaction by Transaction ID
 - **Require Authentication**: true
 - **Request**:
   - **Method**: `GET`
@@ -1324,7 +1301,7 @@ With the input offer ID, if there's any pending transactions related to that id,
     ```
 	
 
-## 6.6 Add A New Transactions
+## 6.4 Add A New Transactions
 This is used in the Instrument Detail Page when user chose to take an offer or offer to an open sell listing.
 
 - **Require Authentication**: true
@@ -1363,9 +1340,20 @@ This is used in the Instrument Detail Page when user chose to take an offer or o
 		  "created_at_et":2024-11-24 19:07:47.961510,
 		  "updated_at_et":
     }
+  
     ```
-
-## 6.7 Update A Pending Transaction by Transaction ID
+- **Error Response**:
+  - **Status Code**: `403`
+  - **Headers**:
+    - `Content-Type: application/json`
+  - **Body**:
+    ```json
+    {
+      "message": "Failed to process: Owner of this offer record doesn't have sufficient fund in account" // or
+	  "message": "Failed to process: Owner of this listing record doesn't have sufficient fund in account"
+    }
+    ```
+## 6.5 Update A Pending Transaction by Transaction ID
 This is used in the issuer panel, an issuer to approve or reject the transaction.
 
 - **Require Authentication**: true
@@ -1377,7 +1365,7 @@ This is used in the issuer panel, an issuer to approve or reject the transaction
   - **Body**:
     ```json
     {
-	  "status":"Completed",
+	  "approve":true,
     }
     ```
 
@@ -1413,8 +1401,9 @@ This is used in the issuer panel, an issuer to approve or reject the transaction
     }
 
 
-## 6.8 Delete Transaction By Transaction ID
+## 6.6 Delete Transaction By Transaction ID
 This is used in the user dashboard page where user can cancel the selected pending transaction.
+This is a soft delete, the transaction record will remain in the database but status marked as "Cancelled"
 
 - **Require Authentication**: true
 - **Request**:
@@ -1428,7 +1417,7 @@ This is used in the user dashboard page where user can cancel the selected pendi
   - **Body**:
     ```json
     {
-      "message": "successfully deleted"
+      "message": "successfully cancelled"
     }
     ```
 
