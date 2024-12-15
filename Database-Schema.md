@@ -15,7 +15,7 @@
 | user_cash_balance     | float      | default at 0         |
 | amount_to_be_credited    | float      | default at 0         |
 | amount_to_be_debited     | float      | default at 0         |
-| remaining_balance     | float      | default at 0         |
+| user_available_balance     | float      | default at 0         |
 | is_issuer        | boolean    | default False        |
 | company_id       | integer    | foreign, default at 0             |
 | created_on_et    | date       |                      |
